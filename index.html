@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time To Dance – Tanzschule & Fitnessstudio Siegburg | Demo Grün</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#060f09; --deep:#0A1F14; --panel:#0f2d1c; --border:#1e4a2e;
+  --gold:#00A878; --gold-lt:#2ec4a0; --cream:#f0f7f2; --white:#ffffff;
+  --red:#0D2B1D; --gray:#7aaa8a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--cream);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+input,textarea,select{font-family:inherit}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5vw;transition:background .4s,box-shadow .4s}
+#nav.scrolled{background:rgba(10,31,20,.97);box-shadow:0 2px 24px rgba(0,168,120,.15)}
+.nav-logo-text{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--gold)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,239,230,.75);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--black)!important;padding:.55rem 1.3rem;border-radius:4px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--gold-lt)!important;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:101}
+.hamburger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:.3s}
+#mobile-menu{display:block;position:fixed;top:0;right:-100%;bottom:0;width:70%;max-width:300px;background:var(--black);z-index:99;padding:5rem 2rem 2rem;transition:right .35s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border)}
+#mobile-menu.open{right:0}
+#mobile-menu a{display:block;padding:.8rem 0;font-size:1rem;color:var(--cream);border-bottom:1px solid var(--border);transition:color .2s}
+#mobile-menu a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://static.wixstatic.com/media/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_90,enc_avif,quality_auto/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg') center/cover no-repeat;transform:scale(1.1);animation:heroBgZoom 18s ease-in-out infinite alternate}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,15,9,.93) 0%,rgba(10,31,20,.62) 55%,rgba(0,168,120,.28) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 1.5rem}
+.hero-badge{display:inline-block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(0,168,120,.5);padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,8rem);font-weight:700;line-height:.95;letter-spacing:-.02em;color:var(--white);margin-bottom:.5rem;opacity:0;animation:fadeUp .9s .4s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,3vw,1.9rem);color:rgba(245,239,230,.8);margin-bottom:.5rem;font-weight:300;opacity:0;animation:fadeUp .9s .6s forwards}
+.hero-tagline{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s .75s forwards}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .9s forwards}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);animation:bounce 2.5s 2s infinite}
+.hero-scroll::after{content:'';display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent)}
+
+/* ── PARTICLES ── */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0;animation:particleFall linear infinite}
+
+/* ── BUTTONS ── */
+.btn-primary{background:var(--gold);color:var(--black);padding:.85rem 2rem;border-radius:4px;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:all .25s;border:none;cursor:pointer;display:inline-block}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,168,120,.4)}
+.btn-outline{background:transparent;color:var(--cream);padding:.85rem 2rem;border-radius:4px;font-weight:500;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(245,239,230,.3);transition:all .25s;cursor:pointer;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 5vw;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-top:.2rem}
+
+/* ── SECTION BASICS ── */
+section{padding:6rem 5vw}
+.section-eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:1.2rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-text{color:rgba(245,239,230,.7);max-width:56ch;line-height:1.8;font-size:.95rem}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.5rem 0}
+
+/* ── ABOUT ── */
+#about{background:var(--deep)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-wrap::before{content:'';position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:1px solid rgba(0,168,120,.3);border-radius:4px;z-index:0;transition:transform .5s}
+.about-img-wrap:hover::before{transform:translate(5px,5px)}
+.about-img-wrap img{position:relative;z-index:1;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;filter:brightness(.92) contrast(1.08);transition:filter .4s}
+.about-img-wrap:hover img{filter:brightness(1) contrast(1.05)}
+.about-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--gold);border-left:3px solid var(--gold);padding-left:1.2rem;margin:2rem 0;font-weight:300}
+.about-facts{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.about-fact strong{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold);display:block}
+.about-fact span{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gray)}
+
+/* ── KURSE ── */
+#kurse{background:var(--panel)}
+.kurse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.kurs-card{background:var(--deep);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:transform .35s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .35s;position:relative}
+.kurs-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,168,120,.06),transparent);opacity:0;transition:opacity .35s}
+.kurs-card:hover{transform:translateY(-8px);border-color:rgba(0,168,120,.45);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.kurs-card:hover::after{opacity:1}
+.kurs-img-wrap{overflow:hidden;height:200px}
+.kurs-img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.kurs-card:hover .kurs-img{transform:scale(1.08)}
+.kurs-body{padding:1.5rem}
+.kurs-tag{display:inline-block;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(0,168,120,.12);border-radius:2rem;padding:.25rem .75rem;margin-bottom:.8rem}
+.kurs-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.kurs-desc{font-size:.85rem;color:var(--gray);line-height:1.7;margin-bottom:1rem}
+.kurs-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1rem}
+.kurs-level{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gray)}
+.kurs-action{font-size:.8rem;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:.3rem;transition:gap .25s}
+.kurs-card:hover .kurs-action{gap:.7rem}
+
+/* ── PREISE ── */
+#preise{background:var(--deep)}
+.preise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.preis-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:2rem 1.5rem;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative}
+.preis-card.featured{border-color:var(--gold);background:linear-gradient(160deg,rgba(0,168,120,.12) 0%,var(--panel) 100%)}
+.preis-card.featured::before{content:'Beliebt';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .9rem;border-radius:2rem}
+.preis-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.preis-duration{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.preis-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:1.5rem}
+.preis-options{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem;text-align:left}
+.preis-option{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;background:rgba(255,255,255,.04);border-radius:4px;transition:background .2s}
+.preis-option:hover{background:rgba(0,168,120,.08)}
+.preis-option-label{font-size:.85rem;color:rgba(245,239,230,.75)}
+.preis-option-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
+.preis-note{font-size:.75rem;color:var(--gray);line-height:1.6}
+.preis-fitness{margin-top:3rem;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.preis-fitness h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--white)}
+.preis-fitness p{font-size:.9rem;color:var(--gray)}
+.probe-banner{margin-top:2rem;background:linear-gradient(135deg,rgba(0,168,120,.12),rgba(13,43,29,.4));border:1px solid rgba(0,168,120,.3);border-radius:8px;padding:1.5rem 2rem;text-align:center}
+.probe-banner p{color:rgba(245,239,230,.85);font-size:.95rem}
+
+/* ── BUCHEN ── */
+#buchen{background:var(--panel)}
+.buchen-wrap{max-width:680px;margin:0 auto}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;color:var(--cream);font-size:.9rem;transition:border-color .2s,background .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold);background:rgba(0,168,120,.06)}
+.form-group select option{background:var(--panel)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-success{display:none;text-align:center;padding:2rem}
+.form-success .check{font-size:3rem}
+.form-success h3{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-top:.5rem}
+.form-success p{color:var(--gray);margin-top:.5rem}
+
+/* ── EVENTS ── */
+#events{background:var(--deep)}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.event-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.event-card:hover{transform:translateY(-5px);border-color:rgba(0,168,120,.35);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.event-date-bar{background:linear-gradient(90deg,#0D2B1D,rgba(0,168,120,.6));padding:.75rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+.event-day{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--white);line-height:1}
+.event-month{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+.event-body{padding:1.2rem;flex:1}
+.event-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.event-desc{font-size:.84rem;color:var(--gray);line-height:1.7}
+.event-tag{display:inline-block;margin-top:.8rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(0,168,120,.12);padding:.2rem .6rem;border-radius:2rem}
+
+/* ── GUTSCHEINE ── */
+#gutscheine{background:linear-gradient(135deg,var(--panel) 0%,rgba(0,168,120,.08) 100%);border-top:1px solid var(--border)}
+.gutschein-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.gutschein-visual{background:linear-gradient(135deg,#060f09,#0A1F14);border:1px solid rgba(0,168,120,.35);border-radius:12px;padding:3rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.gutschein-visual::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,168,120,.1) 0%,transparent 70%);pointer-events:none;animation:pulseGlow 4s ease-in-out infinite}
+.gutschein-visual .big-text{font-family:'Dancing Script',cursive;font-size:5rem;color:var(--gold);line-height:1}
+.gutschein-form{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+
+/* ── GALERIE ── */
+#galerie{background:var(--deep)}
+.galerie-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:8px;margin-top:3rem}
+.galerie-item{overflow:hidden;border-radius:4px;position:relative;cursor:pointer}
+.galerie-item.tall{grid-row:span 2}
+.galerie-item.wide{grid-column:span 2}
+.galerie-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s}
+.galerie-item::after{content:'';position:absolute;inset:0;background:rgba(0,168,120,0);transition:background .4s}
+.galerie-item:hover img{transform:scale(1.1);filter:brightness(1.05)}
+.galerie-item:hover::after{background:rgba(0,168,120,.08)}
+
+/* ── VIDEO SECTION ── */
+#video{background:var(--panel)}
+.video-inner{max-width:900px;margin:0 auto}
+.video-placeholder{margin-top:3rem;background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.video-placeholder::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,168,120,.06),rgba(13,43,29,.2));pointer-events:none}
+.video-icon{font-size:5rem;margin-bottom:1rem;display:block;animation:pulseSlow 3s ease-in-out infinite}
+.video-placeholder h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.video-placeholder p{color:var(--gray);font-size:.9rem;margin-bottom:2rem;max-width:48ch;margin-left:auto;margin-right:auto}
+.insta-link-big{display:inline-flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;padding:1rem 2rem;border-radius:50px;font-weight:600;font-size:1rem;transition:transform .3s,box-shadow .3s;text-decoration:none}
+.insta-link-big:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 36px rgba(0,168,120,.35)}
+.insta-followers{display:flex;justify-content:center;gap:3rem;margin-top:2.5rem;flex-wrap:wrap}
+.insta-stat strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);display:block;text-align:center}
+.insta-stat span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+
+/* ── KONTAKT ── */
+#kontakt{background:var(--deep)}
+.kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.kontakt-detail{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}
+.kontakt-icon{font-size:1.3rem;margin-top:.1rem}
+.kontakt-detail h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.2rem}
+.kontakt-detail p{font-size:.9rem;color:rgba(245,239,230,.75);line-height:1.6}
+.kontakt-detail a:hover{color:var(--gold)}
+.map-wrap{border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-top:2rem}
+.map-wrap iframe{display:block;width:100%;height:280px}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--border);padding:4rem 5vw 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:3rem}
+.footer-brand .brand-name{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--gold);margin-bottom:.5rem}
+.footer-brand p{font-size:.85rem;color:var(--gray);line-height:1.7;max-width:32ch}
+.footer-social{display:flex;gap:.8rem;margin-top:1.2rem}
+.social-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);font-size:1.1rem;transition:border-color .2s,background .2s,transform .2s;color:var(--gray)}
+.social-btn:hover{border-color:var(--gold);background:rgba(0,168,120,.12);color:var(--gold);transform:scale(1.15)}
+.footer-col h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:1rem}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul li a{font-size:.85rem;color:var(--gray);transition:color .2s}
+.footer-col ul li a:hover{color:var(--cream)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{font-size:.78rem;color:var(--gray)}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:8px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative;animation:modalIn .35s cubic-bezier(.4,0,.2,1)}
+.modal-close{position:absolute;top:1rem;right:1.2rem;font-size:1.4rem;color:var(--gray);cursor:pointer;background:none;border:none;transition:color .2s}
+.modal-close:hover{color:var(--white)}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:1.5rem}
+.modal h3{font-size:1rem;color:var(--white);margin:1.5rem 0 .5rem}
+.modal p,.modal li{font-size:.84rem;color:var(--gray);line-height:1.8}
+.modal li{margin-left:1.2rem;list-style:disc}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow{position:fixed;pointer-events:none;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,120,.08) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:1;transition:opacity .4s}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroBgZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+@keyframes particleFall{0%{opacity:0;transform:translateY(-10px) scale(0)}10%{opacity:.8}80%{opacity:.4}100%{opacity:0;transform:translateY(100vh) scale(.5)}}
+@keyframes pulseGlow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes pulseSlow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .preise-grid{grid-template-columns:1fr}
+  .galerie-grid{grid-template-columns:repeat(2,1fr)}
+  .galerie-item.wide{grid-column:span 1}
+}
+@media(max-width:700px){
+  .about-grid,.gutschein-wrap,.kontakt-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .galerie-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- WERBIT24 DEMO BANNER -->
+<div id="demo-banner" style="
+  position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:linear-gradient(90deg,#0A1F14,#00A878,#0A1F14);
+  border-top:1px solid rgba(0,168,120,.4);
+  padding:.6rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  font-size:.78rem;font-family:'Inter',sans-serif;
+">
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <span style="background:rgba(0,0,0,.3);color:#2ec4a0;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2rem;font-size:.65rem">Demo</span>
+    <span style="color:rgba(255,255,255,.8)">Diese Website wurde als Demo erstellt von <strong style="color:#fff">WerbIT24</strong> – Digitalagentur Neunkirchen-Seelscheid</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="mailto:info@werbit24.de" style="color:#2ec4a0;font-weight:600;text-decoration:none">info@werbit24.de</a>
+    <button onclick="document.getElementById('demo-banner').style.display='none'" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:.3rem .7rem;border-radius:4px;cursor:pointer;font-size:.75rem">✕ Schließen</button>
+  </div>
+</div>
+<div style="height:44px"></div><!-- spacer so footer isn't hidden behind banner -->
+
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ──────── NAV ──────── -->
+<nav id="nav">
+  <div class="nav-logo-text">time to dance</div>
+  <div class="nav-links">
+    <a href="#about">Über uns</a>
+    <a href="#kurse">Kurse</a>
+    <a href="#preise">Preise</a>
+    <a href="#events">Events</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#buchen" class="nav-cta">Jetzt buchen</a>
+  </div>
+  <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
+</nav>
+<div id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">Über uns</a>
+  <a href="#kurse" onclick="closeMobile()">Kurse</a>
+  <a href="#preise" onclick="closeMobile()">Preise</a>
+  <a href="#events" onclick="closeMobile()">Events</a>
+  <a href="#galerie" onclick="closeMobile()">Galerie</a>
+  <a href="#kontakt" onclick="closeMobile()">Kontakt</a>
+  <a href="#buchen" onclick="closeMobile()" style="color:var(--gold);font-weight:600;margin-top:1rem;">Jetzt buchen</a>
+</div>
+
+<!-- ──────── HERO ──────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tanzschule &amp; Fitnessstudio · Siegburg · seit 2025</div>
+    <h1 class="hero-title">time to<br><em>dance</em></h1>
+    <p class="hero-subtitle">Finde deinen Rhythmus. Lebe deine Leidenschaft.</p>
+    <p class="hero-tagline">Ab jetzt wird in Siegburg getanzt &nbsp;·&nbsp; Kaiserstraße 74</p>
+    <div class="hero-buttons">
+      <a href="#buchen" class="btn-primary">Jetzt Probestunde buchen</a>
+      <a href="#kurse" class="btn-outline">Kurse entdecken</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ──────── STATS ──────── -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><div class="stat-num">10+</div><div class="stat-label">Tanzkurse</div></div>
+  <div class="stat-item reveal"><div class="stat-num">2026</div><div class="stat-label">Aktuell geöffnet</div></div>
+  <div class="stat-item reveal"><div class="stat-num">2in1</div><div class="stat-label">Tanz + Fitness</div></div>
+  <div class="stat-item reveal"><div class="stat-num">♥</div><div class="stat-label">Leidenschaft</div></div>
+</div>
+
+<!-- ──────── ÜBER UNS ──────── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <!-- Echtes Foto von Sophie / timetodance.net -->
+      <img
+        src="https://static.wixstatic.com/media/3fd338_9a903150bf0d4f78b6c9d448782ca0f1~mv2.jpg/v1/fill/w_800,h_1200,al_c,q_85,enc_avif,quality_auto/3fd338_9a903150bf0d4f78b6c9d448782ca0f1~mv2.jpg"
+        alt="Sophie Beielschmidt – Tanzlehrerin & Gründerin"
+        onerror="this.style.display='none'">
+    </div>
+    <div class="reveal-right">
+      <p class="section-eyebrow">Über uns</p>
+      <h2 class="section-title">Ein Traum <em>wird wahr</em></h2>
+      <div class="divider"></div>
+      <p class="section-text">Willkommen in der neuen Tanzschule <strong style="color:var(--gold)">time to dance</strong> und dem integrierten Fitnessstudio <strong style="color:var(--gold)">time to train</strong> in der Siegburger Innenstadt! Wir teilen die Freude an Bewegung und Sport und bieten Menschen jeden Alters einen Ort zum Wohlfühlen.</p>
+      <blockquote class="about-quote">"Nach jahrelanger Erfahrung im Bereich Tanz und Fitness darf ich euch nun endlich in meinem eigenen Studio begrüßen und meine Leidenschaft mit euch teilen."</blockquote>
+      <p style="color:var(--gold);font-size:.9rem;font-weight:600;margin-bottom:.2rem;">Sophie Beielschmidt</p>
+      <p style="color:var(--gray);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;">Tanzlehrerin &amp; Gründerin</p>
+      <div class="about-facts">
+        <div class="about-fact"><strong>2025</strong><span>Eröffnung</span></div>
+        <div class="about-fact"><strong>Kids–Erw.</strong><span>Alle Altersgruppen</span></div>
+        <div class="about-fact"><strong>Tanz+</strong><span>Fitness Studio</span></div>
+      </div>
+      <div style="margin-top:2rem;">
+        <p style="font-size:.85rem;color:var(--gray);margin-bottom:1rem;">Freude an Bewegung und Musik zu fördern kann nicht früh genug beginnen. Spielerisch, liebevoll und kindgerecht vermitteln wir verschiedene Tanzstile von Ballett bis HipHop – für alle Altersgruppen.</p>
+        <a href="#buchen" class="btn-primary">Probestunde vereinbaren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── KURSE ──────── -->
+<section id="kurse">
+  <div class="reveal">
+    <p class="section-eyebrow">Unser Angebot</p>
+    <h2 class="section-title">Alle <em>Tanzkurse</em></h2>
+    <div class="divider"></div>
+    <p class="section-text">Von Ballett bis HipHop – bei uns findest du den passenden Kurs. In allen Mitgliedschaftskursen ist eine kostenlose Probestunde inklusive!</p>
+  </div>
+  <div class="kurse-grid">
+    <!-- Kurs: Ballett – echtes Studio-Foto -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg"
+          alt="Tanzkurs bei Time to Dance Siegburg"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Klassisch</span>
+        <div class="kurs-name">Ballett</div>
+        <p class="kurs-desc">Die klassische Tanzform für Körper und Geist. Wir unterrichten Ballett für Kinder, Teens und Erwachsene – vom ersten Schritt bis zur fließenden Choreografie.</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Alle Niveaus</span>
+          <a href="#buchen" class="kurs-action">Jetzt buchen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurs: HipHop – echtes Studio-Foto -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg"
+          alt="HipHop Tanzkurs Siegburg"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Urban</span>
+        <div class="kurs-name">HipHop</div>
+        <p class="kurs-desc">Coole Moves, satter Groove und eine echte Community. HipHop-Kurse für Kids, Teens und Erwachsene – energetisch, kreativ und immer am Puls der Zeit.</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Alle Niveaus</span>
+          <a href="#buchen" class="kurs-action">Jetzt buchen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurs: Bachata -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/76806d2244134e1aa2eeff69ac6707e0.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/76806d2244134e1aa2eeff69ac6707e0.jpg"
+          alt="Bachata Tanzschule Siegburg"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Latin</span>
+        <div class="kurs-name">Bachata</div>
+        <p class="kurs-desc">Die romantischste Tanzform aus der Dominikanischen Republik. Bachata-Workshops und regelmäßige Kurse – für Paare und Einzeltänzer:innen. Singles herzlich willkommen!</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Anfänger – Fortgeschrittene</span>
+          <a href="#buchen" class="kurs-action">Jetzt buchen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurs: Breakdance -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg"
+          alt="Breakdance Siegburg"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Urban</span>
+        <div class="kurs-name">Breakdance</div>
+        <p class="kurs-desc">Power, Style und akrobatische Elemente – Breakdance trainiert Kraft, Koordination und Kreativität. Perfekt für Kids und Teens, die sich austoben wollen.</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Kids &amp; Teens</span>
+          <a href="#buchen" class="kurs-action">Jetzt buchen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurs: Kids -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg"
+          alt="Kindertanzen Time to Dance"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Kinder</span>
+        <div class="kurs-name">Kreatives Kindertanzen</div>
+        <p class="kurs-desc">Spielerisch, liebevoll und kindgerecht: Unsere Kleinsten lernen tanzen, hören Musik und entwickeln ihr Rhythmusgefühl in einer sicheren, fröhlichen Umgebung.</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Ab 3 Jahren</span>
+          <a href="#buchen" class="kurs-action">Jetzt buchen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurs: Fitness -->
+    <div class="kurs-card reveal">
+      <div class="kurs-img-wrap">
+        <img class="kurs-img"
+          src="https://static.wixstatic.com/media/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_avif,quality_auto/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg"
+          alt="Time to Train Fitnessstudio Siegburg"
+          onerror="this.parentElement.style.background='#1a1a2a'">
+      </div>
+      <div class="kurs-body">
+        <span class="kurs-tag">Fitness</span>
+        <div class="kurs-name">Time to Train</div>
+        <p class="kurs-desc">Unser integriertes Fitnessstudio ergänzt das Tanzangebot perfekt. Kraft, Ausdauer und Beweglichkeit für Tänzerinnen und alle, die fit bleiben wollen.</p>
+        <div class="kurs-footer">
+          <span class="kurs-level">Alle Levels</span>
+          <a href="#buchen" class="kurs-action">Mehr erfahren →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="https://www.timetodance.net/_files/ugd/3fd338_cb9624ae71ee4880ab212d9e19ce30e1.pdf" target="_blank" class="btn-outline">📋 Wochenplan als PDF herunterladen</a>
+  </div>
+</section>
+
+<!-- ──────── PREISE ──────── -->
+<section id="preise">
+  <div class="reveal">
+    <p class="section-eyebrow">Mitgliedschaft</p>
+    <h2 class="section-title">Flexible <em>Preise</em></h2>
+    <div class="divider"></div>
+    <p class="section-text">Wähle das Modell, das zu dir passt. Probestunde immer kostenlos!</p>
+  </div>
+  <div class="preise-grid">
+    <div class="preis-card reveal">
+      <div class="preis-duration">1 Monat · monatlich kündbar</div>
+      <div class="preis-name">Flexibel</div>
+      <div class="preis-options">
+        <div class="preis-option"><span class="preis-option-label">1 Kurs / Woche</span><span class="preis-option-price">60 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">2 Kurse / Woche</span><span class="preis-option-price">70 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">Unbegrenzte Kurse</span><span class="preis-option-price">80 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+      </div>
+      <p class="preis-note">Kein Risiko – monatlich kündbar.</p>
+    </div>
+    <div class="preis-card featured reveal">
+      <div class="preis-duration">6 Monate · danach monatlich kündbar</div>
+      <div class="preis-name">Sparfuchs</div>
+      <div class="preis-options">
+        <div class="preis-option"><span class="preis-option-label">1 Kurs / Woche</span><span class="preis-option-price">50 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">2 Kurse / Woche</span><span class="preis-option-price">60 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">Unbegrenzte Kurse</span><span class="preis-option-price">70 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+      </div>
+      <p class="preis-note">6 Monate Mindestlaufzeit – ideal für Einsteiger:innen.</p>
+    </div>
+    <div class="preis-card reveal">
+      <div class="preis-duration">12 Monate · danach monatlich kündbar</div>
+      <div class="preis-name">Jahres-Profi</div>
+      <div class="preis-options">
+        <div class="preis-option"><span class="preis-option-label">1 Kurs / Woche</span><span class="preis-option-price">40 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">2 Kurse / Woche</span><span class="preis-option-price">50 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+        <div class="preis-option"><span class="preis-option-label">Unbegrenzte Kurse</span><span class="preis-option-price">60 €<small style="font-size:.7rem;color:var(--gray)">/mtl</small></span></div>
+      </div>
+      <p class="preis-note">Maximale Ersparnis für echte Tanzbegeisterte.</p>
+    </div>
+  </div>
+  <div class="preis-fitness reveal">
+    <div style="font-size:3rem">🏋️</div>
+    <div>
+      <h3>Fitnessstudio hinzubuchen</h3>
+      <p>Ergänze deine Tanzstunden mit unbegrenztem Zugang zu <strong style="color:var(--gold)">time to train</strong> – nur <strong style="color:var(--gold)">+20 € / Monat</strong> auf jeden Plan.</p>
+    </div>
+    <a href="#buchen" class="btn-primary" style="margin-left:auto">Jetzt anmelden</a>
+  </div>
+  <div class="probe-banner reveal">
+    <p>🎁 <strong style="color:var(--gold)">Probestunde kostenlos!</strong> In allen Mitgliedschaftskursen kannst du eine kostenlose Probestunde besuchen. Schreib einfach an <a href="mailto:sophie@timetodance.net" style="color:var(--gold)">sophie@timetodance.net</a></p>
+  </div>
+</section>
+
+<!-- ──────── BUCHEN ──────── -->
+<section id="buchen">
+  <div class="buchen-wrap">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">Online Buchung</p>
+      <h2 class="section-title">Kurs <em>buchen</em></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+      <p class="section-text" style="margin:0 auto 2.5rem">Füll das Formular aus – Sophie meldet sich innerhalb von 24 Stunden. Die erste Probestunde ist kostenlos!</p>
+    </div>
+    <div id="buchungForm" class="reveal">
+      <div class="form-row">
+        <div class="form-group"><label>Vorname *</label><input type="text" id="bVorname" placeholder="z.B. Maria"></div>
+        <div class="form-group"><label>Nachname *</label><input type="text" id="bNachname" placeholder="z.B. Müller"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>E-Mail *</label><input type="email" id="bEmail" placeholder="deine@email.de"></div>
+        <div class="form-group"><label>Telefon</label><input type="tel" id="bTel" placeholder="0160 123 456 78"></div>
+      </div>
+      <div class="form-group">
+        <label>Gewünschter Kurs *</label>
+        <select id="bKurs">
+          <option value="">Bitte wählen...</option>
+          <option>Ballett – Kinder</option>
+          <option>Ballett – Teens</option>
+          <option>Ballett – Erwachsene</option>
+          <option>HipHop – Kids</option>
+          <option>HipHop – Teens</option>
+          <option>HipHop – Erwachsene</option>
+          <option>Breakdance</option>
+          <option>Bachata</option>
+          <option>Kreatives Kindertanzen</option>
+          <option>Time to Train (Fitness)</option>
+          <option>Ich bin noch unsicher – bitte beraten</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Wunschtermin</label><input type="date" id="bDatum"></div>
+        <div class="form-group">
+          <label>Vertragsoption</label>
+          <select id="bVertrag">
+            <option>Erstmal Probestunde</option>
+            <option>1 Monat (monatl. kündbar)</option>
+            <option>6 Monate</option>
+            <option>12 Monate</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Nachricht (optional)</label><textarea id="bNachricht" placeholder="Fragen, Wünsche, Informationen über dich..."></textarea></div>
+      <button class="btn-primary" style="width:100%;padding:1rem" onclick="submitBuchung()">Probestunde anfragen ✨</button>
+      <p style="font-size:.75rem;color:var(--gray);text-align:center;margin-top:.8rem">Deine Daten werden nur zur Bearbeitung deiner Anfrage genutzt. Kein Spam.</p>
+    </div>
+    <div class="form-success" id="buchungSuccess">
+      <div class="check">💃</div>
+      <h3>Anfrage gesendet!</h3>
+      <p>Sophie meldet sich bald bei dir. Wir freuen uns auf dich!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── EVENTS ──────── -->
+<section id="events">
+  <div class="reveal">
+    <p class="section-eyebrow">Veranstaltungen</p>
+    <h2 class="section-title">Events &amp; <em>Shows 2026</em></h2>
+    <div class="divider"></div>
+    <p class="section-text">Auftritte, Workshops und besondere Tanzveranstaltungen – schau rein und sei dabei!</p>
+  </div>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-date-bar">
+        <div><div class="event-day">04</div><div class="event-month">Jul 2026</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Bachata Workshop – Alle Level</div>
+        <p class="event-desc">Bachata Workshop + Practice Time, 17–19:30 Uhr. Für alle Level – Anfänger herzlich willkommen! Ort: Kaiserstr. 74, Siegburg.</p>
+        <span class="event-tag">Workshop</span>
+      </div>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-date-bar">
+        <div><div class="event-day">12</div><div class="event-month">Sep 2026</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Bachata Workshop – Herbst Edition</div>
+        <p class="event-desc">Herbst-Workshop für alle, die ihren Bachata-Stil verfeinern möchten. Anmeldung per E-Mail an sophie@timetodance.net</p>
+        <span class="event-tag">Workshop</span>
+      </div>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-date-bar">
+        <div><div class="event-day">21</div><div class="event-month">Nov 2026</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-title">Bachata Workshop – Winter Edition</div>
+        <p class="event-desc">Der letzte Workshop des Jahres – 17–19:30 Uhr. Practice Time inklusive. Für alle Level, Singles und Paare willkommen.</p>
+        <span class="event-tag">Workshop</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <p style="color:var(--gray);font-size:.85rem">Aktuelle Events auch auf Instagram: <a href="https://www.instagram.com/timetodance.sgb" target="_blank" style="color:var(--gold)">@timetodance.sgb</a></p>
+  </div>
+</section>
+
+<!-- ──────── GUTSCHEINE ──────── -->
+<section id="gutscheine">
+  <div class="gutschein-wrap">
+    <div class="reveal-left">
+      <div class="gutschein-visual">
+        <div class="big-text" style="animation:floatY 4s ease-in-out infinite">♡</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--white);font-weight:700;margin-top:.5rem">Gutschein</div>
+        <p style="color:var(--gray);font-size:.85rem;margin-top:.4rem">für Tanzkurse bei Time to Dance</p>
+        <div style="margin-top:1.5rem;border:1px dashed rgba(0,168,120,.4);border-radius:4px;padding:.8rem;font-size:.8rem;color:var(--gray)">Kaiserstraße 74 · 53721 Siegburg</div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <p class="section-eyebrow">Geschenkidee</p>
+      <h2 class="section-title">Verschenke <em>Tanzkurse</em></h2>
+      <div class="divider"></div>
+      <p class="section-text">Mache deinen Liebsten eine unvergessliche Freude – ein Tanzkurs-Gutschein ist das perfekte Geschenk für jeden Anlass!</p>
+      <div class="gutschein-form">
+        <div class="form-group"><label>Dein Name</label><input type="text" id="gName" placeholder="Absender"></div>
+        <div class="form-group"><label>Deine E-Mail</label><input type="email" id="gEmail" placeholder="deine@email.de"></div>
+        <div class="form-group">
+          <label>Gutschein-Betrag / Kurs</label>
+          <select id="gBetrag">
+            <option>1 Probestunde (kostenlos)</option>
+            <option>1 Monat – 1 Kurs / Woche (60 €)</option>
+            <option>1 Monat – Unlimited (80 €)</option>
+            <option>Wunschbetrag – ich schreibe es im Kommentar</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nachricht</label><textarea id="gNachricht" style="min-height:70px" placeholder="Anlass, Wünsche..."></textarea></div>
+        <button class="btn-primary" onclick="submitGutschein()">Gutschein anfragen 🎁</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── GALERIE ──────── -->
+<section id="galerie">
+  <div class="reveal" style="text-align:center">
+    <p class="section-eyebrow">Impressionen</p>
+    <h2 class="section-title">Aus dem <em>Studio</em></h2>
+    <div class="divider" style="margin:1rem auto"></div>
+    <p class="section-text" style="margin:0 auto">Echte Bilder aus unserem Studio in der Kaiserstraße 74, Siegburg.</p>
+  </div>
+  <!-- Nur echte Bilder von timetodance.net / Wix-CDN -->
+  <div class="galerie-grid reveal">
+    <div class="galerie-item tall">
+      <img src="https://static.wixstatic.com/media/3fd338_9a903150bf0d4f78b6c9d448782ca0f1~mv2.jpg/v1/fill/w_600,h_900,al_c,q_85,enc_avif,quality_auto/3fd338_9a903150bf0d4f78b6c9d448782ca0f1~mv2.jpg" alt="Sophie – Tanzlehrerin Time to Dance">
+    </div>
+    <div class="galerie-item">
+      <img src="https://static.wixstatic.com/media/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/11062b_adfc4f8a8b4c46a7b54160fecddbe6b2~mv2.jpg" alt="Tänzer Time to Dance Siegburg">
+    </div>
+    <div class="galerie-item">
+      <img src="https://static.wixstatic.com/media/76806d2244134e1aa2eeff69ac6707e0.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/76806d2244134e1aa2eeff69ac6707e0.jpg" alt="Tanzkurs Siegburg">
+    </div>
+    <div class="galerie-item wide">
+      <img src="https://static.wixstatic.com/media/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg/v1/fill/w_1200,h_600,al_c,q_85,enc_avif,quality_auto/11062b_9cfaac085b8a47e0be8396781872fba9~mv2.jpg" alt="Time to Dance Tanzschule Siegburg">
+    </div>
+    <div class="galerie-item">
+      <img src="https://static.wixstatic.com/media/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg" alt="Time to Dance Studio">
+    </div>
+    <div class="galerie-item tall">
+      <img src="https://static.wixstatic.com/media/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg/v1/fill/w_600,h_900,al_c,q_85,enc_avif,quality_auto/3fd338_13d0e2ca97264bc9a100859b45dc5378~mv2.jpg" alt="Time to Dance">
+    </div>
+  </div>
+</section>
+
+<!-- ──────── VIDEO / SOCIAL ──────── -->
+<section id="video">
+  <div class="video-inner">
+    <div class="reveal" style="text-align:center">
+      <p class="section-eyebrow">Follow us</p>
+      <h2 class="section-title">Time to Dance <em>auf Instagram</em></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+      <p class="section-text" style="margin:0 auto">Kein YouTube-Kanal – aber regelmäßig Reels, Clips und Behind-the-Scenes auf Instagram. Schau rein und folge uns!</p>
+    </div>
+    <div class="video-placeholder reveal">
+      <span class="video-icon">🎬</span>
+      <h3>Videos &amp; Reels auf Instagram</h3>
+      <p>Tanzvideos, Kurseinblicke, Events und mehr – täglich neue Inhalte von Sophie und dem Time to Dance Team.</p>
+      <a href="https://www.instagram.com/timetodance.sgb" target="_blank" class="insta-link-big">
+        <span style="font-size:1.4rem">📸</span>
+        @timetodance.sgb auf Instagram öffnen
+      </a>
+      <div class="insta-followers">
+        <div class="insta-stat"><strong>883</strong><span>Follower</span></div>
+        <div class="insta-stat"><strong>142</strong><span>Beiträge</span></div>
+        <div class="insta-stat"><strong>🪩</strong><span>Regular Classes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── KONTAKT ──────── -->
+<section id="kontakt">
+  <div class="reveal">
+    <p class="section-eyebrow">Kontakt</p>
+    <h2 class="section-title">Komm zu <em>uns</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="kontakt-grid">
+    <div class="reveal-left">
+      <div class="kontakt-detail">
+        <div class="kontakt-icon">📍</div>
+        <div><h4>Adresse</h4><p>Kaiserstraße 74<br>53721 Siegburg<br>NRW, Deutschland</p></div>
+      </div>
+      <div class="kontakt-detail">
+        <div class="kontakt-icon">📞</div>
+        <div><h4>Telefon</h4><p><a href="tel:015752471381">015752471381</a></p></div>
+      </div>
+      <div class="kontakt-detail">
+        <div class="kontakt-icon">✉️</div>
+        <div><h4>E-Mail</h4><p><a href="mailto:sophie@timetodance.net">sophie@timetodance.net</a></p></div>
+      </div>
+      <div class="kontakt-detail">
+        <div class="kontakt-icon">📸</div>
+        <div><h4>Instagram</h4><p><a href="https://www.instagram.com/timetodance.sgb" target="_blank">@timetodance.sgb</a></p></div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2503.0!2d7.2099!3d50.7987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bf34f1a7c9e7b3%3A0xec27d8e01437aeb6!2sKaiserstra%C3%9Fe+74%2C+53721+Siegburg!5e0!3m2!1sde!2sde!4v1718000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--white);margin-bottom:1.5rem">Allgemeine Anfrage</h3>
+      <div id="kontaktForm">
+        <div class="form-group"><label>Name *</label><input type="text" id="kName" placeholder="Dein Name"></div>
+        <div class="form-group"><label>E-Mail *</label><input type="email" id="kEmail" placeholder="deine@email.de"></div>
+        <div class="form-group"><label>Betreff</label><input type="text" id="kBetreff" placeholder="Worum geht es?"></div>
+        <div class="form-group"><label>Nachricht *</label><textarea id="kNachricht" style="min-height:140px" placeholder="Deine Nachricht..."></textarea></div>
+        <button class="btn-primary" style="width:100%" onclick="submitKontakt()">Nachricht senden</button>
+      </div>
+      <div id="kontaktSuccess" style="display:none;text-align:center;padding:2rem">
+        <div style="font-size:3rem">✅</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">Danke!</h3>
+        <p style="color:var(--gray)">Wir melden uns bald bei dir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── FOOTER ──────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">time to dance</div>
+      <p>Die neue Tanzschule inklusive Fitnessstudio in Siegburg. Tanz, Fitness und Leidenschaft – für alle Altersgruppen.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/timetodance.sgb" target="_blank" class="social-btn" title="Instagram">📸</a>
+        <a href="mailto:sophie@timetodance.net" class="social-btn" title="E-Mail">✉️</a>
+        <a href="tel:015752471381" class="social-btn" title="Telefon">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#kurse">Kurse</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="#events">Events 2026</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#buchen">Jetzt buchen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kurse</h4>
+      <ul>
+        <li><a href="#kurse">Ballett</a></li>
+        <li><a href="#kurse">HipHop</a></li>
+        <li><a href="#kurse">Bachata</a></li>
+        <li><a href="#kurse">Breakdance</a></li>
+        <li><a href="#kurse">Kindertanzen</a></li>
+        <li><a href="#kurse">Fitness</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('impressum');return false">Impressum</a></li>
+        <li><a href="#" onclick="openModal('datenschutz');return false">Datenschutz</a></li>
+      </ul>
+      <div style="margin-top:1.5rem">
+        <h4>Kontakt</h4>
+        <p style="font-size:.82rem;color:var(--gray);line-height:1.8">Kaiserstraße 74<br>53721 Siegburg<br><a href="tel:015752471381" style="color:var(--gray)">015752471381</a><br><a href="mailto:sophie@timetodance.net" style="color:var(--gray)">sophie@timetodance.net</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Time To Dance – Sophie Beielschmidt · Kaiserstraße 74, 53721 Siegburg</p>
+    <p><a href="#" onclick="openModal('impressum');return false" style="color:var(--gray)">Impressum</a> · <a href="#" onclick="openModal('datenschutz');return false" style="color:var(--gray)">Datenschutz</a></p>
+  </div>
+</footer>
+
+<!-- ──────── MODALS ──────── -->
+<div class="modal-overlay" id="modal-impressum">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('impressum')">✕</button>
+    <h2>Impressum</h2>
+    <h3>Anbieter</h3>
+    <p>Sophie Beielschmidt<br>Kaiserstraße 74, 53721 Siegburg</p>
+    <p>Vertreten durch: Sophie Beielschmidt</p>
+    <h3>Kontakt</h3>
+    <p>E-Mail: sophie@timetodance.net<br>Telefon: 015752471381</p>
+    <h3>Urheberrechtshinweis</h3>
+    <p>Die auf unserer Internetseite vorhandenen Texte, Bilder, Fotos, Videos oder Grafiken unterliegen in der Regel dem Schutz des Urheberrechts. Jede unberechtigte Verwendung ist untersagt.</p>
+    <h3>Social-Media-Profile</h3>
+    <p>Dieses Impressum gilt auch für: Instagram: timetodance.sgb</p>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-datenschutz">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('datenschutz')">✕</button>
+    <h2>Datenschutzerklärung</h2>
+    <h3>1. Datenschutz auf einen Blick</h3>
+    <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.</p>
+    <h3>Verantwortliche Stelle</h3>
+    <p>Sophie Beielschmidt · Kaiserstraße 74, 53721 Siegburg · Tel: 015752471381 · E-Mail: sophie@timetodance.net</p>
+    <h3>2. Datenerfassung auf dieser Website</h3>
+    <p>Ihre Daten werden erhoben, wenn Sie uns diese mitteilen (z.B. Kontaktformular). Andere Daten werden automatisch beim Besuch erfasst (technische Daten wie Browser, Betriebssystem, Uhrzeit).</p>
+    <h3>Ihre Rechte</h3>
+    <ul>
+      <li>Recht auf Auskunft über gespeicherte Daten</li>
+      <li>Recht auf Berichtigung oder Löschung</li>
+      <li>Recht auf Einschränkung der Verarbeitung</li>
+      <li>Recht auf Datenübertragbarkeit</li>
+      <li>Beschwerderecht bei der zuständigen Aufsichtsbehörde</li>
+    </ul>
+    <h3>3. Kontaktformular</h3>
+    <p>Ihre Angaben aus dem Anfrageformular werden zwecks Bearbeitung gespeichert und nicht ohne Ihre Einwilligung weitergegeben. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+    <h3>4. Soziale Medien – Instagram</h3>
+    <p>Funktionen des Dienstes Instagram sind eingebunden (Meta Platforms Ireland Limited, Merrion Road, Dublin 4). Nutzung auf Grundlage Ihrer Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Weitere Informationen: <a href="https://privacycenter.instagram.com/policy/" target="_blank" style="color:var(--gold)">privacycenter.instagram.com/policy</a></p>
+    <p style="margin-top:1rem;font-size:.75rem">Quelle: e-recht24.de</p>
+  </div>
+</div>
+
+<!-- ──────── SCRIPTS ──────── -->
+<script>
+// ── Nav scroll ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Hamburger ──
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+function closeMobile() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+// ── Cursor glow ──
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+document.addEventListener('mouseenter', () => { glow.style.opacity = '1'; });
+
+// ── Scroll reveal ──
+const allReveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+allReveals.forEach(r => obs.observe(r));
+
+// ── Staggered children ──
+document.querySelectorAll('.kurse-grid, .events-grid, .preise-grid, .galerie-grid').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    child.style.transitionDelay = (i * 80) + 'ms';
+  });
+});
+
+// ── Modal ──
+function openModal(id) { document.getElementById('modal-' + id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModal(id) { document.getElementById('modal-' + id).classList.remove('open'); document.body.style.overflow = ''; }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+});
+
+// ── Smooth counter ──
+function animateCounter(el, target) {
+  let start = 0; const dur = 1800;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    el.textContent = Math.floor(p * target);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── Stats counter on visible ──
+const statNums = document.querySelectorAll('.stat-num');
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const n = parseInt(e.target.textContent);
+      if (!isNaN(n) && n > 1) animateCounter(e.target, n);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .5 });
+statNums.forEach(n => statsObs.observe(n));
+
+// ── Gold particles on click ──
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:6px;height:6px;border-radius:50%;background:#00A878;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)`;
+      document.body.appendChild(p);
+      const angle = (i / 12) * 360;
+      const dist = 40 + Math.random() * 60;
+      const dx = Math.cos(angle * Math.PI/180) * dist;
+      const dy = Math.sin(angle * Math.PI/180) * dist;
+      p.animate([
+        {transform:`translate(-50%,-50%) translate(0,0)`,opacity:1},
+        {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`,opacity:0}
+      ], {duration:600 + Math.random()*400, easing:'cubic-bezier(.4,0,.2,1)'}).onfinish = () => p.remove();
+    }
+  });
+});
+
+// ── Forms ──
+function submitBuchung() {
+  const v = document.getElementById('bVorname').value;
+  const n = document.getElementById('bNachname').value;
+  const em = document.getElementById('bEmail').value;
+  const k = document.getElementById('bKurs').value;
+  if (!v || !n || !em || !k) { alert('Bitte fülle alle Pflichtfelder aus.'); return; }
+  const body = `Buchungsanfrage von ${v} ${n}%0AE-Mail: ${em}%0AKurs: ${k}%0AVertrag: ${document.getElementById('bVertrag').value}%0ANachricht: ${document.getElementById('bNachricht').value}`;
+  window.location.href = `mailto:sophie@timetodance.net?subject=Buchungsanfrage – ${k}&body=${body}`;
+  document.getElementById('buchungForm').style.display = 'none';
+  document.getElementById('buchungSuccess').style.display = 'block';
+}
+function submitGutschein() {
+  const n = document.getElementById('gName').value;
+  const em = document.getElementById('gEmail').value;
+  if (!n || !em) { alert('Bitte Name und E-Mail angeben.'); return; }
+  const body = `Gutschein-Anfrage von ${n}%0AE-Mail: ${em}%0ABetrag: ${document.getElementById('gBetrag').value}%0ANachricht: ${document.getElementById('gNachricht').value}`;
+  window.location.href = `mailto:sophie@timetodance.net?subject=Gutschein-Anfrage&body=${body}`;
+  alert('Danke! Sophie meldet sich bei dir.');
+}
+function submitKontakt() {
+  const n = document.getElementById('kName').value;
+  const em = document.getElementById('kEmail').value;
+  const msg = document.getElementById('kNachricht').value;
+  if (!n || !em || !msg) { alert('Bitte fülle alle Pflichtfelder aus.'); return; }
+  const body = `Kontaktanfrage von ${n}%0AE-Mail: ${em}%0ABetreff: ${document.getElementById('kBetreff').value}%0ANachricht: ${msg}`;
+  window.location.href = `mailto:sophie@timetodance.net?subject=Kontaktanfrage&body=${body}`;
+  document.getElementById('kontaktForm').style.display = 'none';
+  document.getElementById('kontaktSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
